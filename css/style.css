@@ -1,0 +1,240 @@
+:root {
+    --mic-bg: #0d0d1a;
+    --mic-accent: #c084fc;
+    --mic-glow: #7c3aed;
+    --cake-bg: #1a0d10;
+    --cake-accent: #fb7185;
+    --cake-glow: #e11d48;
+    --digit-size: clamp(2.2rem, 7vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Space Mono', monospace;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.6s ease;
+}
+
+body.theme-mic {
+    background: radial-gradient(ellipse at 30% 20%, #1e0a3c 0%, var(--mic-bg) 60%);
+}
+body.theme-cake {
+    background: radial-gradient(ellipse at 70% 20%, #3a0d1a 0%, var(--cake-bg) 60%);
+}
+
+/* Noise overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+.page-wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 3rem;
+}
+
+/* ── TABS ── */
+.tab-bar {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 6px;
+    margin-bottom: 3rem;
+    backdrop-filter: blur(12px);
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    white-space: nowrap;
+}
+
+.tab-btn i { font-size: 1.1rem; }
+
+.tab-btn.active {
+    color: #fff;
+    font-weight: 700;
+}
+
+body.theme-mic .tab-btn.active[data-tab="mic"] {
+    background: linear-gradient(135deg, var(--mic-glow), var(--mic-accent));
+    box-shadow: 0 0 20px rgba(124,58,237,0.5);
+}
+body.theme-cake .tab-btn.active[data-tab="cake"] {
+    background: linear-gradient(135deg, var(--cake-glow), var(--cake-accent));
+    box-shadow: 0 0 20px rgba(225,29,72,0.5);
+}
+
+/* ── PANEL ── */
+.panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeUp 0.5s ease forwards;
+    width: 100%;
+    max-width: 720px;
+}
+.panel.active { display: flex; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ICON HERO ── */
+.icon-hero {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    margin-bottom: 1.2rem;
+    filter: drop-shadow(0 0 24px currentColor);
+    animation: pulse 3s ease-in-out infinite;
+}
+body.theme-mic .icon-hero  { color: var(--mic-accent); }
+body.theme-cake .icon-hero { color: var(--cake-accent); }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.08); }
+}
+
+/* ── TITLE ── */
+.event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.event-date {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.15em;
+    margin-bottom: 2.5rem;
+}
+
+/* ── COUNTDOWN GRID ── */
+.countdown-grid {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.unit-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.digits {
+    font-size: var(--digit-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    min-width: 2ch;
+    text-align: center;
+    position: relative;
+}
+
+body.theme-mic  .digits { text-shadow: 0 0 30px var(--mic-accent); }
+body.theme-cake .digits { text-shadow: 0 0 30px var(--cake-accent); }
+
+.unit-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+}
+
+.colon {
+    font-size: var(--digit-size);
+    font-weight: 700;
+    color: rgba(255,255,255,0.2);
+    line-height: 1;
+    padding-top: 0;
+    align-self: flex-start;
+    padding-top: calc(var(--digit-size) * 0.05);
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.15; }
+}
+
+/* ── SEPARATOR LINE ── */
+.sep {
+    width: 60px;
+    height: 2px;
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+body.theme-mic  .sep { background: linear-gradient(90deg, var(--mic-glow), var(--mic-accent)); }
+body.theme-cake .sep { background: linear-gradient(90deg, var(--cake-glow), var(--cake-accent)); }
+
+/* ── DONE MESSAGE ── */
+.done-msg {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #fff;
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* ── GLOWING RING ── */
+.ring {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.12;
+    animation: drift 12s ease-in-out infinite alternate;
+}
+.ring-1 {
+    width: 500px; height: 500px;
+    top: -150px; left: -150px;
+}
+.ring-2 {
+    width: 350px; height: 350px;
+    bottom: -100px; right: -80px;
+    animation-direction: alternate-reverse;
+}
+body.theme-mic  .ring { background: radial-gradient(circle, var(--mic-glow) 0%, transparent 70%); }
+body.theme-cake .ring { background: radial-gradient(circle, var(--cake-glow) 0%, transparent 70%); }
+
+@keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.1); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+    .colon { display: none; }
+}

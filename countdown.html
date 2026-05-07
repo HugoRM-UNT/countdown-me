@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta atrás</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-mic">
+
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+
+  <div class="page-wrapper">
+
+    <!-- TAB BAR -->
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="mic" onclick="switchTab('mic')">
+        <i class="bi bi-mic-fill"></i> Concierto
+      </button>
+      <button class="tab-btn" data-tab="cake" onclick="switchTab('cake')">
+        <i class="bi bi-cake2-fill"></i> Cumpleaños
+      </button>
+    </div>
+
+    <!-- MIC PANEL -->
+    <div class="panel active" id="panel-mic">
+      <div class="icon-hero"><i class="bi bi-mic-fill"></i></div>
+      <div class="event-title">Cuenta regresiva</div>
+      <div class="event-date">23 de noviembre, 2026 · 9:00 p.m. UTC−5</div>
+      <div class="sep"></div>
+      <div class="countdown-grid" id="cd-mic">
+        <div class="unit-block"><div class="digits" id="mic-w">00</div><div class="unit-label">semanas</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="mic-d">00</div><div class="unit-label">días</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="mic-h">00</div><div class="unit-label">horas</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="mic-m">00</div><div class="unit-label">min</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="mic-s">00</div><div class="unit-label">seg</div></div>
+      </div>
+      <div class="done-msg" id="done-mic">🎤 ¡El momento llegó!</div>
+    </div>
+
+    <!-- CAKE PANEL -->
+    <div class="panel" id="panel-cake">
+      <div class="icon-hero"><i class="bi bi-cake2-fill"></i></div>
+      <div class="event-title">Próximo cumpleaños</div>
+      <div class="event-date" id="cake-target-label">06 de julio, 2026 · 1:00 p.m. UTC−5</div>
+      <div class="sep"></div>
+      <div class="countdown-grid" id="cd-cake">
+        <div class="unit-block"><div class="digits" id="cake-w">00</div><div class="unit-label">semanas</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="cake-d">00</div><div class="unit-label">días</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="cake-h">00</div><div class="unit-label">horas</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="cake-m">00</div><div class="unit-label">min</div></div>
+        <div class="colon">:</div>
+        <div class="unit-block"><div class="digits" id="cake-s">00</div><div class="unit-label">seg</div></div>
+      </div>
+      <div class="done-msg" id="done-cake">🎂 ¡Feliz cumpleaños!</div>
+    </div>
+
+  </div><!-- /page-wrapper -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
